@@ -1,2 +1,3 @@
-/src/schemas/gschemas.compiled
-/windowgestures@extension.amarullz.com.zip
+# GNOME extension build files
+src/schemas/gschemas.compiled
+windowgestures@extension.amarullz.com.zip

@@ -1,3 +1,24 @@
+> [!NOTE]
+> This is an unofficial GNOME Shell 50 compatibility fork of
+> https://github.com/amarullz/windowgestures
+>
+> Tested on Fedora 44 + GNOME Shell 50 + Wayland.
+
+# GNOME 50 Compatibility
+
+This fork fixes compatibility issues with GNOME Shell 50.
+
+## Changes
+
+- Fixed GNOME 50 Mutter API changes
+- Replaced removed Meta.Rectangle usage
+- Updated Meta.Window API usage
+- Fixed four-finger maximize gesture
+- Fixed window move and resize behavior
+- Preserved original GNOME three-finger workspace switching behavior
+
+Original project:
+https://github.com/amarullz/windowgestures
 # Window Gestures
 
 Window Gestures is GNOME Shell extension for managing window with touchpad gestures.

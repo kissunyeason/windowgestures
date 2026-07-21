@@ -30,188 +30,193 @@ export default class extends ExtensionPreferences {
         const WEBSITE_LINK = "https://amarullz.com/";
         const PAYPAL_LINK = "https://paypal.me/amarullz";
         const GNU_SOFTWARE = '<span size="small">' +
-            'This program comes with absolutely no warranty.\n' +
-            'See the <a href="https://gnu.org/licenses/old-licenses/gpl-2.0.html">' +
-            'GNU General Public License, version 2 or later</a> for details.' +
+            '本程序不含任何保修。\n' +
+            '详见 <a href="https://gnu.org/licenses/old-licenses/gpl-2.0.html">' +
+            'GNU 通用公共许可证第二版或更高版本</a>。' +
             '</span>';
         let isSwap = this.getSettings().get_boolean('three-finger');
 
-        // Gesture Settings
-        const gestures = new Adw.PreferencesGroup({ title: "Gestures" });
-        this._createSwitch(
+        // 手势设置
+        const gestures = new Adw.PreferencesGroup({ title: "手势" });
+        const swapRow = this._createSwitch(
             gestures, "three-finger",
-            "Switch 3 and 4 fingers",
+            "交换 3 指和 4 指手势",
             ""
         );
         this._createSwitch(
             gestures, "use-active-window",
-            "Use active window",
-            "If true, gesture will control active window rather than window on current pointer. This will disable resize function"
+            "使用活动窗口",
+            "开启后，手势优先操控当前活动窗口；指针位于其边缘时仍可调整大小"
         );
 
         this._createSwitch(
             gestures, "taphold-move",
-            "Tap and hold to move/resize window",
-            "Trigger move window by tap and hold rather than by swipe down"
+            "按住后拖动窗口",
+            "按住后，在窗口内部拖动可移动，在窗口边缘拖动可调整大小"
         );
 
 
-        // Function Settings
-        const fn = new Adw.PreferencesGroup({ title: "Active Functions" });
+        // 功能设置
+        const fn = new Adw.PreferencesGroup({ title: "可用功能" });
         if (SUPPORT_PINCH) {
             this._createSwitch(
                 fn, "pinch-enable",
-                "Enable pinch gestures",
+                "启用捏合手势",
                 ""
             );
         }
         this._createSwitch(
             fn, "fn-resize",
-            "Enable resize window",
+            "启用调整窗口大小",
             ""
         );
         this._createSwitch(
             fn, "fn-move",
-            "Enable move window",
+            "启用移动窗口",
             ""
         );
         this._createSwitch(
             fn, "fn-fullscreen",
-            "Enable fullscreen",
+            "启用全屏",
             ""
         );
         this._createSwitch(
             fn, "fn-maximized-snap",
-            "Enable maximized window snap",
+            "启用顶部最大化吸附",
             ""
         );
         this._createSwitch(
             fn, "fn-move-snap",
-            "Enable move window snap",
+            "启用左右半屏吸附",
             ""
         );
 
-        // Actions
+        // 动作列表
         const action_list = [
-            "Disable",
-            "Minimize window",      // 1
-            "Close window",         // 2
-            "Show desktop",         // 3
+            "禁用",
+            "最小化窗口",          // 1
+            "关闭窗口",            // 2
+            "显示桌面",            // 3
 
-            "Next window",          // 4
-            "Previous window",      // 5
+            "下一个窗口",          // 4
+            "上一个窗口",          // 5
 
-            "Send window left",     // 6
-            "Send window right",    // 7
+            "窗口移到左侧工作区",    // 6
+            "窗口移到右侧工作区",    // 7
 
-            "Back",                 // 8
-            "Forward",              // 9
-            "Brightness up",        // 10
-            "Brightness down",      // 11
-            "Volume up",            // 12
-            "Volume down",          // 13
-            "Mute",                 // 14
-            "Media play",           // 15
-            "Media next",           // 16
-            "Media previous",       // 17
+            "返回",                // 8
+            "前进",                // 9
+            "亮度增加",            // 10
+            "亮度减少",            // 11
+            "音量增加",            // 12
+            "音量减少",            // 13
+            "静音",                // 14
+            "媒体播放",            // 15
+            "下一首",              // 16
+            "上一首",              // 17
 
-            "Alt+Tab switch",       // 18
-            "Overview",             // 19
-            "Application Grid",     // 20
-            "Quick settings",       // 21
-            "Notification",         // 22
-            "Run (Alt+F2)",         // 23
+            "Alt+Tab 切换",        // 18
+            "概览",                // 19
+            "应用程序网格",        // 20
+            "快速设置",            // 21
+            "通知",                // 22
+            "运行 (Alt+F2)",       // 23
+            "最大化窗口",          // 24
 
         ];
 
         const act1 = new Adw.PreferencesGroup({
-            title: (isSwap ? "3" : "4") + " Fingers Actions"
+            title: (isSwap ? "3" : "4") + " 指手势操作"
         });
         this._createCombo(act1, "swipe4-left",
-            "Swipe left", "", action_list);
+            "左滑", "", action_list);
         this._createCombo(act1, "swipe4-right",
-            "Swipe right", "", action_list);
+            "右滑", "", action_list);
+        this._createCombo(act1, "swipe4-up",
+            "上滑", "", action_list);
         this._createCombo(act1, "swipe4-updown",
-            "Swipe down",
-            "Swipe up > down if Tap and hold to move/resize window disabled",
-            action_list);
+            "下滑", "", action_list);
 
         const act2 = new Adw.PreferencesGroup({
-            title: (isSwap ? "4" : "3") + " Fingers Actions"
+            title: (isSwap ? "4" : "3") + " 指手势操作"
+        });
+        swapRow.connect('notify::active', row => {
+            act1.title = (row.active ? "3" : "4") + " 指手势操作";
+            act2.title = (row.active ? "4" : "3") + " 指手势操作";
         });
         this._createCombo(act2, "swipe3-down",
-            "Swipe down", "", action_list);
+            "下滑", "", action_list);
+        this._createCombo(act2, "swipe3-up",
+            "上滑", "", action_list);
         this._createCombo(act2, "swipe3-left",
-            "Swipe down > left", "", action_list);
+            "左滑", "", action_list);
         this._createCombo(act2, "swipe3-right",
-            "Swipe down > right", "", action_list);
-        this._createCombo(act2, "swipe3-downup",
-            "Swipe down > up", "", action_list);
+            "右滑", "", action_list);
 
         var act3 = null;
         if (SUPPORT_PINCH) {
-            act3 = new Adw.PreferencesGroup({ title: "Pinch Actions" });
+            act3 = new Adw.PreferencesGroup({ title: "捏合动作" });
             this._createCombo(act3, "pinch3-in",
-                "Pinch-in 3 fingers", "", action_list);
+                "三指捏合", "", action_list);
             this._createCombo(act3, "pinch3-out",
-                "Pinch-out 3 fingers", "", action_list);
+                "三指张开", "", action_list);
             this._createCombo(act3, "pinch4-in",
-                "Pinch-in 4 fingers", "", action_list);
+                "四指捏合", "", action_list);
             this._createCombo(act3, "pinch4-out",
-                "Pinch-out 4 fingers", "", action_list);
+                "四指张开", "", action_list);
         }
 
 
-        // Function Settings
-        const ui = new Adw.PreferencesGroup({ title: "User Interface" });
+        // 界面设置
+        const ui = new Adw.PreferencesGroup({ title: "用户界面" });
         this._createCombo(ui, "ui-theme",
-            "UI color scheme", "", [
-            "Follow system", "Light", "Dark"
+            "界面配色方案", "", [
+            "跟随系统", "浅色", "深色"
         ]);
         this._createCombo(ui, "winswitch-position",
-            "Window switch ui position", "", [
-            "Top", "Center", "Bottom"
+            "窗口切换界面位置", "", [
+            "顶部", "中间", "底部"
         ]);
 
 
-        // Tweaks Settings
-        const tweaks = new Adw.PreferencesGroup({ title: "Tweaks" });
+        // 微调设置
+        const tweaks = new Adw.PreferencesGroup({ title: "微调" });
         this._createSpin(tweaks, "edge-size",
-            "Resize edge size",
-            "Number of pixel from window egdes to determine resize action",
+            "调整大小的边缘检测区域",
+            "从窗口边缘起算、用于判定调整大小操作的像素数量",
             16, 96, 4);
         this._createSpin(tweaks, "top-edge-size",
-            "Title edge size",
-            "Number of pixel from top of window to determine move action",
+            "标题栏区域大小",
+            "从窗口顶部起算、用于判定移动操作的像素数量",
             16, 96, 4);
         this._createSpin(tweaks, "gesture-threshold",
-            "Gesture threshold",
+            "手势阈值",
             "",
             16, 64, 4);
         this._createSpin(tweaks, "gesture-cancel-threshold",
-            "Gesture cancel threshold",
+            "手势取消阈值",
             "",
             4, 32, 1);
         this._createSpin(tweaks, "gesture-acceleration",
-            "Gesture acceleration",
+            "手势加速度",
             "",
             10, 25, 1);
         if (SUPPORT_PINCH) {
             this._createSpin(tweaks, "pinch-in-scale",
-                "Pinch in scale target",
+                "捏合缩放目标",
                 "",
                 30, 80, 5);
             this._createSpin(tweaks, "pinch-out-scale",
-                "Pinch out scale target",
+                "张开缩放目标",
                 "",
                 120, 200, 5);
         }
 
 
-        // About
-        const about = new Adw.PreferencesGroup({ title: "About" });
+        // 关于
+        const about = new Adw.PreferencesGroup({ title: "关于" });
         const aboutVersion = new Adw.ActionRow({
-            title: 'Window Gestures Version',
+            title: 'Window Gestures 版本',
         });
         aboutVersion.add_suffix(new Gtk.Label({
             label: this.metadata.version.toString(),
@@ -220,7 +225,7 @@ export default class extends ExtensionPreferences {
         about.add(aboutVersion);
 
         const gnomeVersion = new Adw.ActionRow({
-            title: 'Gnome Version',
+            title: 'Gnome 版本',
         });
         gnomeVersion.add_suffix(new Gtk.Label({
             label: PACKAGE_VERSION,
@@ -228,11 +233,11 @@ export default class extends ExtensionPreferences {
         }));
         about.add(gnomeVersion);
 
-        const githubRow = this._createLinkRow(window, 'Source Github', this.metadata.url);
+        const githubRow = this._createLinkRow(window, '源代码 (GitHub)', this.metadata.url);
         about.add(githubRow);
-        const websiteRow = this._createLinkRow(window, 'Visit Website', WEBSITE_LINK);
+        const websiteRow = this._createLinkRow(window, '访问网站', WEBSITE_LINK);
         about.add(websiteRow);
-        const donateRow = this._createLinkRow(window, 'Donate via PayPal', PAYPAL_LINK);
+        const donateRow = this._createLinkRow(window, '通过 PayPal 捐赠', PAYPAL_LINK);
         about.add(donateRow);
 
         // GNU
@@ -274,6 +279,7 @@ export default class extends ExtensionPreferences {
         parent.add(el);
         this.getSettings().bind(
             bind, el, 'active', Gio.SettingsBindFlags.DEFAULT);
+        return el;
     }
 
     /* Create Switch Config */
@@ -298,11 +304,16 @@ export default class extends ExtensionPreferences {
         for (var i = 0; i < items.length; i++) {
             itemStr.append(items[i]);
         }
+        const current = this.getSettings().get_int(bind);
+        const selected = Math.max(0, Math.min(current, items.length - 1));
+        if (selected !== current) {
+            this.getSettings().set_int(bind, selected);
+        }
         const comboRow = new Adw.ComboRow({
             title: title,
             subtitle: subtitle,
             model: itemStr,
-            selected: this.getSettings().get_int(bind),
+            selected,
         });
         comboRow.connect('notify::selected', widget => {
             this.getSettings().set_int(bind, widget.selected);
@@ -311,13 +322,13 @@ export default class extends ExtensionPreferences {
     }
 
     /* Create Link */
-    _createLinkRow(window, title_row, uri) {
+    _createLinkRow(window, label_row, uri) {
         const image = new Gtk.Image({
             icon_name: 'adw-external-link-symbolic',
             valign: Gtk.Align.CENTER,
         });
         const linkRow = new Adw.ActionRow({
-            title: title_row,
+            title: label_row,
             activatable: true,
         });
         linkRow.connect('activated', () => {
