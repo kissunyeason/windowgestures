@@ -1,0 +1,355 @@
+# Window Gestures Revived — 简体中文翻译
+# 与扩展本体同许可：GPL-2.0-or-later
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: windowgesturesrevived 18\n"
+"Report-Msgid-Bugs-To: https://github.com/Vanceral/windowgesturesrevived/issues\n"
+"PO-Revision-Date: 2026-11-16 10:55+0800\n"
+"Last-Translator: kissunyeason <kissunyeason@users.noreply.github.com>\n"
+"Language-Team: Chinese (Simplified) <i18n-zh@googlegroups.com>\n"
+"Language: zh_CN\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#: src/prefs.js:34
+msgid ""
+"This program comes with absolutely no warranty.\n"
+"See the <a href=\"https://gnu.org/licenses/old-licenses/gpl-2.0.html\">GNU General Public License, version 2 or later</a> for details."
+msgstr ""
+"本程序不提供任何担保。\n"
+"详情请参阅 <a href=\"https://gnu.org/licenses/old-licenses/gpl-2.0.html\">GNU 通用公共许可证第 2 版或更高版本</a>。"
+
+#: src/prefs.js:42
+msgid "A way to say thanks"
+msgstr "表达谢意"
+
+#: src/prefs.js:45
+msgid "Say thanks with Ko-fi"
+msgstr "用 Ko-fi 请作者喝咖啡"
+
+#: src/prefs.js:46
+msgid "The GNOME 51 port took a lot of time, research, and debugging. If it has been useful to you, a small Ko-fi tip is a lovely way to say thanks."
+msgstr "适配 GNOME 51 花了很多时间做调研和调试。如果这个扩展对你有帮助，小额赞助是表达谢意的好方式。"
+
+#: src/prefs.js:52
+msgid "QR code for ko-fi.com/vanceral"
+msgstr "ko-fi.com/vanceral 的二维码"
+
+#: src/prefs.js:67
+msgid "Recommended workspace setup"
+msgstr "推荐的工作区设置"
+
+#: src/prefs.js:70
+msgid "Use a fixed number of workspaces"
+msgstr "使用固定数量的工作区"
+
+#: src/prefs.js:71
+msgid "In GNOME Settings → Multitasking → Workspaces, choose Fixed Number of Workspaces. Eight workspaces are recommended. Dynamic workspaces can remove empty destinations and make window moves feel less predictable."
+msgstr "在 GNOME 设置 → 多任务 → 工作区 中选择「固定数量的工作区」，推荐设置为 8 个。动态工作区可能会移除空的工作区，使窗口移动的目标位置变得难以预期。"
+
+#: src/prefs.js:77
+msgid "Gestures"
+msgstr "手势"
+
+#: src/prefs.js:80
+msgid "Switch 3 and 4 fingers"
+msgstr "交换三指与四指手势"
+
+#: src/prefs.js:85
+msgid "Use active window"
+msgstr "只操作活动窗口"
+
+#: src/prefs.js:86
+msgid "If true, gesture will control active window rather than window on current pointer. This will disable resize function"
+msgstr "开启后，手势将控制活动窗口，而不是指针所在的窗口。这会禁用缩放功能。"
+
+#: src/prefs.js:91
+msgid "Tap and hold to move/resize window"
+msgstr "按住并拖动以移动/缩放窗口"
+
+#: src/prefs.js:92
+msgid "Trigger move window by tap and hold rather than by swipe down"
+msgstr "通过按住并拖动来触发移动窗口，而不是向下滑动"
+
+#: src/prefs.js:97
+msgid "Active Functions"
+msgstr "启用的功能"
+
+#: src/prefs.js:100
+msgid "Enable pinch gestures"
+msgstr "启用捏合手势"
+
+#: src/prefs.js:105
+msgid "Enable resize window"
+msgstr "启用窗口缩放"
+
+#: src/prefs.js:110
+msgid "Enable move window"
+msgstr "启用窗口移动"
+
+#: src/prefs.js:115
+msgid "Enable fullscreen"
+msgstr "启用全屏"
+
+#: src/prefs.js:120
+msgid "Enable maximized window snap"
+msgstr "启用最大化窗口吸附"
+
+#: src/prefs.js:125
+msgid "Enable move window snap"
+msgstr "启用移动窗口吸附"
+
+#: src/prefs.js:131
+msgid "Disable"
+msgstr "禁用"
+
+#: src/prefs.js:132
+msgid "Minimize window"
+msgstr "最小化窗口"
+
+#: src/prefs.js:133
+msgid "Close window"
+msgstr "关闭窗口"
+
+#: src/prefs.js:134
+msgid "Show desktop"
+msgstr "显示桌面"
+
+#: src/prefs.js:136
+msgid "Next window"
+msgstr "下一个窗口"
+
+#: src/prefs.js:137
+msgid "Previous window"
+msgstr "上一个窗口"
+
+#: src/prefs.js:139
+msgid "Send window left"
+msgstr "窗口移到左侧工作区"
+
+#: src/prefs.js:140
+msgid "Send window right"
+msgstr "窗口移到右侧工作区"
+
+#: src/prefs.js:142
+msgid "Back"
+msgstr "后退"
+
+#: src/prefs.js:143
+msgid "Forward"
+msgstr "前进"
+
+#: src/prefs.js:144
+msgid "Brightness up"
+msgstr "提高亮度"
+
+#: src/prefs.js:145
+msgid "Brightness down"
+msgstr "降低亮度"
+
+#: src/prefs.js:146
+msgid "Volume up"
+msgstr "增大音量"
+
+#: src/prefs.js:147
+msgid "Volume down"
+msgstr "减小音量"
+
+#: src/prefs.js:148
+msgid "Mute"
+msgstr "静音"
+
+#: src/prefs.js:149
+msgid "Media play"
+msgstr "播放 / 暂停"
+
+#: src/prefs.js:150
+msgid "Media next"
+msgstr "下一曲"
+
+#: src/prefs.js:151
+msgid "Media previous"
+msgstr "上一曲"
+
+#: src/prefs.js:153
+msgid "Alt+Tab switch"
+msgstr "Alt+Tab 切换"
+
+#: src/prefs.js:154
+msgid "Overview"
+msgstr "活动概览"
+
+#: src/prefs.js:155
+msgid "Application Grid"
+msgstr "应用列表"
+
+#: src/prefs.js:156
+msgid "Quick settings"
+msgstr "快速设置"
+
+#: src/prefs.js:157
+msgid "Notification"
+msgstr "通知中心"
+
+#: src/prefs.js:158
+msgid "Run (Alt+F2)"
+msgstr "运行命令 (Alt+F2)"
+
+#: src/prefs.js:163 src/prefs.js:175
+msgid "%s Fingers Actions"
+msgstr "%s指手势动作"
+
+#: src/prefs.js:166
+msgid "Swipe left"
+msgstr "向左滑动"
+
+#: src/prefs.js:168
+msgid "Swipe right"
+msgstr "向右滑动"
+
+#: src/prefs.js:170 src/prefs.js:178
+msgid "Swipe down"
+msgstr "向下滑动"
+
+#: src/prefs.js:171
+msgid "Swipe up > down if Tap and hold to move/resize window disabled"
+msgstr "若未启用「按住并拖动以移动/缩放窗口」，向上滑动将等同于向下滑动"
+
+#: src/prefs.js:180
+msgid "Swipe down > left"
+msgstr "向下再向左滑动"
+
+#: src/prefs.js:182
+msgid "Swipe down > right"
+msgstr "向下再向右滑动"
+
+#: src/prefs.js:184
+msgid "Swipe down > up"
+msgstr "向下再向上滑动"
+
+#: src/prefs.js:186
+msgid "Pinch Actions"
+msgstr "捏合手势动作"
+
+#: src/prefs.js:188
+msgid "Pinch-in 3 fingers"
+msgstr "三指捏合（向内）"
+
+#: src/prefs.js:190
+msgid "Pinch-out 3 fingers"
+msgstr "三指张开（向外）"
+
+#: src/prefs.js:192
+msgid "Pinch-in 4 fingers"
+msgstr "四指捏合（向内）"
+
+#: src/prefs.js:194
+msgid "Pinch-out 4 fingers"
+msgstr "四指张开（向外）"
+
+#: src/prefs.js:198
+msgid "User Interface"
+msgstr "界面"
+
+#: src/prefs.js:200
+msgid "UI color scheme"
+msgstr "界面配色"
+
+#: src/prefs.js:201
+msgid "Follow system"
+msgstr "跟随系统"
+
+#: src/prefs.js:201
+msgid "Light"
+msgstr "浅色"
+
+#: src/prefs.js:201
+msgid "Dark"
+msgstr "深色"
+
+#: src/prefs.js:204
+msgid "Window switch ui position"
+msgstr "窗口切换界面位置"
+
+#: src/prefs.js:205
+msgid "Top"
+msgstr "顶部"
+
+#: src/prefs.js:205
+msgid "Center"
+msgstr "居中"
+
+#: src/prefs.js:205
+msgid "Bottom"
+msgstr "底部"
+
+#: src/prefs.js:210
+msgid "Tweaks"
+msgstr "高级微调"
+
+#: src/prefs.js:212
+msgid "Resize edge size"
+msgstr "缩放边缘宽度"
+
+#: src/prefs.js:213
+msgid "Number of pixel from window egdes to determine resize action"
+msgstr "距窗口边缘多少像素内触发缩放操作"
+
+#: src/prefs.js:216
+msgid "Title edge size"
+msgstr "标题栏边缘高度"
+
+#: src/prefs.js:217
+msgid "Number of pixel from top of window to determine move action"
+msgstr "距窗口顶部多少像素内触发移动操作"
+
+#: src/prefs.js:220
+msgid "Gesture threshold"
+msgstr "手势触发阈值"
+
+#: src/prefs.js:224
+msgid "Gesture cancel threshold"
+msgstr "手势取消阈值"
+
+#: src/prefs.js:228
+msgid "Gesture acceleration"
+msgstr "手势加速度"
+
+#: src/prefs.js:232
+msgid "Pinch in scale target"
+msgstr "捏合缩小的目标比例"
+
+#: src/prefs.js:236
+msgid "Pinch out scale target"
+msgstr "捏合放大的目标比例"
+
+#: src/prefs.js:242
+msgid "About"
+msgstr "关于"
+
+#: src/prefs.js:244
+msgid "Window Gestures Revived Version"
+msgstr "Window Gestures Revived 版本"
+
+#: src/prefs.js:253
+msgid "Gnome Version"
+msgstr "GNOME 版本"
+
+#: src/prefs.js:261
+msgid "Window Gestures Revived on GitHub"
+msgstr "GitHub 上的 Window Gestures Revived"
+
+#: src/prefs.js:264
+msgid "Original Window Gestures project"
+msgstr "Window Gestures 原项目"
+
+#: src/prefs.js:267
+msgid "Say thanks via Ko-fi"
+msgstr "通过 Ko-fi 表达谢意"
+
+#: src/prefs.js:268
+msgid "The port took a lot of work. If you have found it useful, a small tip is appreciated."
+msgstr "移植工作花费了大量精力。如果它对你有所帮助，欢迎小额赞助。"

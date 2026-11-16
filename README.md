@@ -1,5 +1,7 @@
 # Window Gestures Revived
 
+English | [简体中文](README.zh-CN.md)
+
 Window Gestures Revived is a community continuation of [Window Gestures](https://github.com/amarullz/windowgestures), a GNOME Shell extension for controlling and moving windows with touchpad gestures. This fork updates the extension for current GNOME Shell versions while preserving its original settings schema and gesture behavior.
 
 ## Features
@@ -61,13 +63,35 @@ On Wayland, log out and back in, then enable **Window Gestures Revived** in the 
 
 ## Build requirements
 
-The build requires `glib-compile-schemas` and `zip`. From the repository root, run:
+The build requires `glib-compile-schemas`, `zip`, and `msgfmt` (gettext) when
+translations are present. From the repository root, run:
 
 ```sh
 ./build.sh
 ```
 
 The script strictly validates the GSettings schema without creating a cache, then creates `windowgesturesrevived@vanceral.github.io.zip` with the XML schema only. GNOME Shell compiles the schema as needed. Generated schema caches and ZIP archives should not be committed.
+
+## Translations
+
+User-visible strings are localized with gettext; the English text in the source is the
+`msgid`. Translations live in `po/<lang>.po`, using the domain declared by
+`gettext-domain` in `metadata.json`. `./build.sh` compiles each `po/*.po` with `msgfmt`
+into `src/locale/<lang>/LC_MESSAGES/<domain>.mo` and packages it; `src/locale/` is
+generated and not committed. The preferences window calls `initTranslations()` and
+translates through `gettext()`, so the UI follows the system locale.
+
+To add a language, copy `po/windowgesturesrevived.pot` to `po/<lang>.po`, translate it,
+and rebuild. After editing source strings, refresh the template:
+
+```sh
+xgettext --from-code=UTF-8 --language=JavaScript \
+    -o po/windowgesturesrevived.pot src/prefs.js
+```
+
+`msgcmp po/zh_CN.po po/windowgesturesrevived.pot` checks that no message is missing.
+The extension name and description in `metadata.json` are not translated at runtime by
+GNOME Shell, so the extensions list still shows the English name.
 
 ## Report an issue
 

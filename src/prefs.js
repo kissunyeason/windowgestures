@@ -25,28 +25,31 @@ import { PACKAGE_VERSION } from 'resource:///org/gnome/Shell/Extensions/js/misc/
 
 export default class extends ExtensionPreferences {
     fillPreferencesWindow(window) {
+        this.initTranslations();
+        const _ = str => this.gettext(str);
+
         const DONATION_URL = 'https://ko-fi.com/vanceral';
         const ORIGINAL_PROJECT_URL = 'https://github.com/amarullz/windowgestures';
         const GNU_SOFTWARE = '<span size="small">' +
-            'This program comes with absolutely no warranty.\n' +
-            'See the <a href="https://gnu.org/licenses/old-licenses/gpl-2.0.html">' +
-            'GNU General Public License, version 2 or later</a> for details.' +
+            _('This program comes with absolutely no warranty.\n' +
+                'See the <a href="https://gnu.org/licenses/old-licenses/gpl-2.0.html">' +
+                'GNU General Public License, version 2 or later</a> for details.') +
             '</span>';
         let isSwap = this.getSettings().get_boolean('three-finger');
 
         // Support
         const support = new Adw.PreferencesGroup({
-            title: "A way to say thanks"
+            title: _("A way to say thanks")
         });
         const supportRow = new Adw.ActionRow({
-            title: "Say thanks with Ko-fi",
-            subtitle: "The GNOME 51 port took a lot of time, research, and debugging. If it has been useful to you, a small Ko-fi tip is a lovely way to say thanks.",
+            title: _("Say thanks with Ko-fi"),
+            subtitle: _("The GNOME 51 port took a lot of time, research, and debugging. If it has been useful to you, a small Ko-fi tip is a lovely way to say thanks."),
             activatable: Boolean(DONATION_URL),
         });
         supportRow.add_prefix(new Gtk.Image({
             file: this.dir.get_child('donation-qr.svg').get_path(),
             pixel_size: 112,
-            tooltip_text: 'QR code for ko-fi.com/vanceral',
+            tooltip_text: _('QR code for ko-fi.com/vanceral'),
         }));
         if (DONATION_URL) {
             supportRow.add_suffix(new Gtk.Image({
@@ -61,184 +64,184 @@ export default class extends ExtensionPreferences {
 
         // Workspace guidance
         const workspaceSetup = new Adw.PreferencesGroup({
-            title: "Recommended workspace setup"
+            title: _("Recommended workspace setup")
         });
         workspaceSetup.add(new Adw.ActionRow({
-            title: "Use a fixed number of workspaces",
-            subtitle: "In GNOME Settings → Multitasking → Workspaces, choose Fixed Number of Workspaces. " +
+            title: _("Use a fixed number of workspaces"),
+            subtitle: _("In GNOME Settings → Multitasking → Workspaces, choose Fixed Number of Workspaces. " +
                 "Eight workspaces are recommended. Dynamic workspaces can remove empty destinations and " +
-                "make window moves feel less predictable."
+                "make window moves feel less predictable.")
         }));
 
         // Gesture Settings
-        const gestures = new Adw.PreferencesGroup({ title: "Gestures" });
+        const gestures = new Adw.PreferencesGroup({ title: _("Gestures") });
         this._createSwitch(
             gestures, "three-finger",
-            "Switch 3 and 4 fingers",
+            _("Switch 3 and 4 fingers"),
             ""
         );
         this._createSwitch(
             gestures, "use-active-window",
-            "Use active window",
-            "If true, gesture will control active window rather than window on current pointer. This will disable resize function"
+            _("Use active window"),
+            _("If true, gesture will control active window rather than window on current pointer. This will disable resize function")
         );
 
         this._createSwitch(
             gestures, "taphold-move",
-            "Tap and hold to move/resize window",
-            "Trigger move window by tap and hold rather than by swipe down"
+            _("Tap and hold to move/resize window"),
+            _("Trigger move window by tap and hold rather than by swipe down")
         );
 
 
         // Function Settings
-        const fn = new Adw.PreferencesGroup({ title: "Active Functions" });
+        const fn = new Adw.PreferencesGroup({ title: _("Active Functions") });
         this._createSwitch(
             fn, "pinch-enable",
-            "Enable pinch gestures",
+            _("Enable pinch gestures"),
             ""
         );
         this._createSwitch(
             fn, "fn-resize",
-            "Enable resize window",
+            _("Enable resize window"),
             ""
         );
         this._createSwitch(
             fn, "fn-move",
-            "Enable move window",
+            _("Enable move window"),
             ""
         );
         this._createSwitch(
             fn, "fn-fullscreen",
-            "Enable fullscreen",
+            _("Enable fullscreen"),
             ""
         );
         this._createSwitch(
             fn, "fn-maximized-snap",
-            "Enable maximized window snap",
+            _("Enable maximized window snap"),
             ""
         );
         this._createSwitch(
             fn, "fn-move-snap",
-            "Enable move window snap",
+            _("Enable move window snap"),
             ""
         );
 
         // Actions
         const action_list = [
-            "Disable",
-            "Minimize window",      // 1
-            "Close window",         // 2
-            "Show desktop",         // 3
+            _("Disable"),
+            _("Minimize window"),      // 1
+            _("Close window"),         // 2
+            _("Show desktop"),         // 3
 
-            "Next window",          // 4
-            "Previous window",      // 5
+            _("Next window"),          // 4
+            _("Previous window"),      // 5
 
-            "Send window left",     // 6
-            "Send window right",    // 7
+            _("Send window left"),     // 6
+            _("Send window right"),    // 7
 
-            "Back",                 // 8
-            "Forward",              // 9
-            "Brightness up",        // 10
-            "Brightness down",      // 11
-            "Volume up",            // 12
-            "Volume down",          // 13
-            "Mute",                 // 14
-            "Media play",           // 15
-            "Media next",           // 16
-            "Media previous",       // 17
+            _("Back"),                 // 8
+            _("Forward"),              // 9
+            _("Brightness up"),        // 10
+            _("Brightness down"),      // 11
+            _("Volume up"),            // 12
+            _("Volume down"),          // 13
+            _("Mute"),                 // 14
+            _("Media play"),           // 15
+            _("Media next"),           // 16
+            _("Media previous"),       // 17
 
-            "Alt+Tab switch",       // 18
-            "Overview",             // 19
-            "Application Grid",     // 20
-            "Quick settings",       // 21
-            "Notification",         // 22
-            "Run (Alt+F2)",         // 23
+            _("Alt+Tab switch"),       // 18
+            _("Overview"),             // 19
+            _("Application Grid"),     // 20
+            _("Quick settings"),       // 21
+            _("Notification"),         // 22
+            _("Run (Alt+F2)"),         // 23
 
         ];
 
         const act1 = new Adw.PreferencesGroup({
-            title: (isSwap ? "3" : "4") + " Fingers Actions"
+            title: _("%s Fingers Actions").replace('%s', isSwap ? "3" : "4")
         });
         this._createCombo(act1, "swipe4-left",
-            "Swipe left", "", action_list);
+            _("Swipe left"), "", action_list);
         this._createCombo(act1, "swipe4-right",
-            "Swipe right", "", action_list);
+            _("Swipe right"), "", action_list);
         this._createCombo(act1, "swipe4-updown",
-            "Swipe down",
-            "Swipe up > down if Tap and hold to move/resize window disabled",
+            _("Swipe down"),
+            _("Swipe up > down if Tap and hold to move/resize window disabled"),
             action_list);
 
         const act2 = new Adw.PreferencesGroup({
-            title: (isSwap ? "4" : "3") + " Fingers Actions"
+            title: _("%s Fingers Actions").replace('%s', isSwap ? "4" : "3")
         });
         this._createCombo(act2, "swipe3-down",
-            "Swipe down", "", action_list);
+            _("Swipe down"), "", action_list);
         this._createCombo(act2, "swipe3-left",
-            "Swipe down > left", "", action_list);
+            _("Swipe down > left"), "", action_list);
         this._createCombo(act2, "swipe3-right",
-            "Swipe down > right", "", action_list);
+            _("Swipe down > right"), "", action_list);
         this._createCombo(act2, "swipe3-downup",
-            "Swipe down > up", "", action_list);
+            _("Swipe down > up"), "", action_list);
 
-        const act3 = new Adw.PreferencesGroup({ title: "Pinch Actions" });
+        const act3 = new Adw.PreferencesGroup({ title: _("Pinch Actions") });
         this._createCombo(act3, "pinch3-in",
-            "Pinch-in 3 fingers", "", action_list);
+            _("Pinch-in 3 fingers"), "", action_list);
         this._createCombo(act3, "pinch3-out",
-            "Pinch-out 3 fingers", "", action_list);
+            _("Pinch-out 3 fingers"), "", action_list);
         this._createCombo(act3, "pinch4-in",
-            "Pinch-in 4 fingers", "", action_list);
+            _("Pinch-in 4 fingers"), "", action_list);
         this._createCombo(act3, "pinch4-out",
-            "Pinch-out 4 fingers", "", action_list);
+            _("Pinch-out 4 fingers"), "", action_list);
 
 
         // Function Settings
-        const ui = new Adw.PreferencesGroup({ title: "User Interface" });
+        const ui = new Adw.PreferencesGroup({ title: _("User Interface") });
         this._createCombo(ui, "ui-theme",
-            "UI color scheme", "", [
-            "Follow system", "Light", "Dark"
+            _("UI color scheme"), "", [
+            _("Follow system"), _("Light"), _("Dark")
         ]);
         this._createCombo(ui, "winswitch-position",
-            "Window switch ui position", "", [
-            "Top", "Center", "Bottom"
+            _("Window switch ui position"), "", [
+            _("Top"), _("Center"), _("Bottom")
         ]);
 
 
         // Tweaks Settings
-        const tweaks = new Adw.PreferencesGroup({ title: "Tweaks" });
+        const tweaks = new Adw.PreferencesGroup({ title: _("Tweaks") });
         this._createSpin(tweaks, "edge-size",
-            "Resize edge size",
-            "Number of pixel from window egdes to determine resize action",
+            _("Resize edge size"),
+            _("Number of pixel from window egdes to determine resize action"),
             16, 96, 4);
         this._createSpin(tweaks, "top-edge-size",
-            "Title edge size",
-            "Number of pixel from top of window to determine move action",
+            _("Title edge size"),
+            _("Number of pixel from top of window to determine move action"),
             16, 96, 4);
         this._createSpin(tweaks, "gesture-threshold",
-            "Gesture threshold",
+            _("Gesture threshold"),
             "",
             16, 64, 4);
         this._createSpin(tweaks, "gesture-cancel-threshold",
-            "Gesture cancel threshold",
+            _("Gesture cancel threshold"),
             "",
             4, 32, 1);
         this._createSpin(tweaks, "gesture-acceleration",
-            "Gesture acceleration",
+            _("Gesture acceleration"),
             "",
             10, 25, 1);
         this._createSpin(tweaks, "pinch-in-scale",
-            "Pinch in scale target",
+            _("Pinch in scale target"),
             "",
             30, 80, 5);
         this._createSpin(tweaks, "pinch-out-scale",
-            "Pinch out scale target",
+            _("Pinch out scale target"),
             "",
             120, 200, 5);
 
 
         // About
-        const about = new Adw.PreferencesGroup({ title: "About" });
+        const about = new Adw.PreferencesGroup({ title: _("About") });
         const aboutVersion = new Adw.ActionRow({
-            title: 'Window Gestures Revived Version',
+            title: _('Window Gestures Revived Version'),
         });
         aboutVersion.add_suffix(new Gtk.Label({
             label: this.metadata.version.toString(),
@@ -247,7 +250,7 @@ export default class extends ExtensionPreferences {
         about.add(aboutVersion);
 
         const gnomeVersion = new Adw.ActionRow({
-            title: 'Gnome Version',
+            title: _('Gnome Version'),
         });
         gnomeVersion.add_suffix(new Gtk.Label({
             label: PACKAGE_VERSION,
@@ -255,14 +258,14 @@ export default class extends ExtensionPreferences {
         }));
         about.add(gnomeVersion);
 
-        const githubRow = this._createLinkRow(window, 'Window Gestures Revived on GitHub', this.metadata.url);
+        const githubRow = this._createLinkRow(window, _('Window Gestures Revived on GitHub'), this.metadata.url);
         about.add(githubRow);
         about.add(this._createLinkRow(
-            window, 'Original Window Gestures project', ORIGINAL_PROJECT_URL
+            window, _('Original Window Gestures project'), ORIGINAL_PROJECT_URL
         ));
         const aboutSupportRow = new Adw.ActionRow({
-            title: 'Say thanks via Ko-fi',
-            subtitle: 'The port took a lot of work. If you have found it useful, a small tip is appreciated.',
+            title: _('Say thanks via Ko-fi'),
+            subtitle: _('The port took a lot of work. If you have found it useful, a small tip is appreciated.'),
             activatable: Boolean(DONATION_URL),
         });
         if (DONATION_URL) {
